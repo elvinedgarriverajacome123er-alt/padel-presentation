@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Padel Court Investment · Three Questions</title>
+<meta name="claude:search" content="Interactive presentation for a school business project. It asks if Ecomundo should build a padel court, using three questions: desirability, feasibility and viability. Click through slides, open cards and try a small decision simulator. Dark sporty look with a padel court drawing.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#F4F5FB;--card:#FFFFFF;--line:#D9DCEC;--text:#12162B;--muted:#4A5170;--p:#6D4AE0;--t:#0B7F70;--g:#8A5F00;--court:#E4F6F3;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0F1E;--card:#1A2238;--line:#2B3556;--text:#FFFFFF;--muted:#C9CFE3;--p:#B79CFF;--t:#6FE3D0;--g:#F5C86B;--court:#16303A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0F1E;--card:#1A2238;--line:#2B3556;--text:#FFFFFF;--muted:#C9CFE3;--p:#B79CFF;--t:#6FE3D0;--g:#F5C86B;--court:#16303A;color-scheme:dark}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.45}
+*{box-sizing:border-box}
+.deck{position:relative;height:100%;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:14px;padding:22px 6vw 84px;overflow-y:auto}
+.slide.on{display:flex}
+.kick{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--p);text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.08;margin:0}
+h2{font-size:clamp(26px,4.6vw,40px);margin:0;line-height:1.1}
+.sub{color:var(--muted);font-size:clamp(16px,2.2vw,20px);margin:0;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.p{color:var(--p)}.t{color:var(--t)}.g{color:var(--g)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--p);color:var(--bg);border:0;border-radius:999px;padding:12px 26px;font-weight:700;font-size:17px;align-self:flex-start}
+.q{text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.q[aria-pressed="true"]{outline:2px solid var(--c)}
+.q .more{display:none;margin-top:12px;color:var(--muted)}
+.q[aria-pressed="true"] .more{display:block}
+.q .hint{font-size:13px;color:var(--muted);margin-top:8px}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700}
+.tab[aria-pressed="true"]{outline:2px solid var(--c);}
+.panel{display:none}.panel.on{display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+.stat{font-size:clamp(34px,6vw,52px);font-weight:800;color:var(--t);line-height:1}
+.pill{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.1em}
+ul.l{margin:8px 0 0;padding-left:20px;color:var(--text)}ul.l li{margin:4px 0}
+details{margin-top:10px;color:var(--muted)}summary{cursor:pointer;color:var(--p);font-weight:700}
+.sw{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--p)}
+.res{border-radius:18px;padding:18px;border:2px solid var(--c,var(--line));background:var(--card)}
+.res b{font-size:clamp(24px,4vw,34px);display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 5vw calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:5}
+nav button.nb{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700}
+nav button:disabled{opacity:.35;cursor:default}
+#dots{display:flex;gap:8px}.dot{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:var(--line)}.dot.cur{background:var(--p);transform:scale(1.25)}
+#count{font-size:13px;color:var(--muted);min-width:44px;text-align:right}
+.court{width:100%;max-width:520px;height:auto}
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide on">
+<div class="cv"><div style="display:flex;flex-direction:column;gap:14px">
+<div class="kick">Ecomundo Business Program · Sports Investment Challenge</div>
+<h1>Should Ecomundo build a padel court?</h1>
+<p class="sub">Three questions to answer before we invest: desirability, feasibility and viability.</p>
+<div><span class="pill p">DESIRABILITY</span> <span class="pill t">FEASIBILITY</span> <span class="pill g">VIABILITY</span></div>
+<button class="btn" id="start">Start ▶</button></div>
+<svg class="court" viewBox="0 0 400 200" role="img" aria-label="Padel court with a moving ball">
+<rect x="4" y="4" width="392" height="192" rx="4" fill="var(--court)" stroke="var(--t)" stroke-width="3"/>
+<line x1="200" y1="4" x2="200" y2="196" stroke="var(--text)" stroke-width="4"/>
+<line x1="94" y1="4" x2="94" y2="196" stroke="var(--t)" stroke-width="2"/><line x1="306" y1="4" x2="306" y2="196" stroke="var(--t)" stroke-width="2"/>
+<line x1="94" y1="100" x2="306" y2="100" stroke="var(--t)" stroke-width="2"/>
+<circle r="8" fill="var(--g)"><animateMotion dur="3.2s" repeatCount="indefinite" path="M60,50 L340,140 L60,150 L340,60 L60,50"/></circle></svg></div>
+</section>
+
+<section class="slide">
+<div class="kick">Slide 2 · The real business question</div>
+<h2>An investment is a hypothesis, not a conclusion.</h2>
+<p class="sub">Tap each question to see the evidence we need.</p>
+<div class="grid" data-acc>
+<button class="q" style="--c:var(--p)" aria-pressed="true"><span class="lbl p">Desirability</span><h3>Do students and families want this experience?</h3><div class="more"><b>Evidence:</b> surveys, interviews, a trial day.</div><div class="hint">Tap to open</div></button>
+<button class="q" style="--c:var(--t)" aria-pressed="false"><span class="lbl t">Feasibility</span><h3>Can Ecomundo build and maintain it safely?</h3><div class="more"><b>Evidence:</b> site, safety, maintenance, resources.</div><div class="hint">Tap to open</div></button>
+<button class="q" style="--c:var(--g)" aria-pressed="false"><span class="lbl g">Viability</span><h3>Can the investment be sustained financially?</h3><div class="more"><b>Evidence:</b> CAPEX, running costs, cash flow, risks.</div><div class="hint">Tap to open</div></button>
+</div>
+</section>
+
+<section class="slide">
+<div class="kick p">Question 1 · Desirability</div>
+<h2>Do people want it?</h2>
+<div class="two">
+<div class="card"><span class="lbl p">Our hypothesis</span><p style="color:var(--text);font-size:18px;margin-top:8px">Students and families will value a sport that is social, easy to learn and different from what we offer today.</p>
+<ul class="l"><li>Played in pairs: teamwork</li><li>Easy to learn, fun from day one</li><li>All levels can play together</li></ul></div>
+<div data-tabs style="--c:var(--p)"><span class="lbl p">Evidence we will collect · tap one</span>
+<div class="tabs" style="margin-top:8px">
+<button class="tab" aria-pressed="true" data-for="e1">1 · Student survey</button>
+<button class="tab" aria-pressed="false" data-for="e2">2 · Interviews</button>
+<button class="tab" aria-pressed="false" data-for="e3">3 · Trial day</button></div>
+<div class="card" style="margin-top:10px"><div class="panel on" id="e1">Ask: how often do you play sports, and what stops you? Count the answers.</div>
+<div class="panel" id="e2">Ask open questions about real experiences, like “Tell me about your last sports experience.” Never ask “Do you want a padel court?”</div>
+<div class="panel" id="e3">Let students try padel. Count who joins and who comes back.</div></div></div>
+</div>
+<div class="card" style="border-color:var(--p)"><b class="p">Go signal:</b> most students say they would play regularly.</div>
+</section>
+
+<section class="slide">
+<div class="kick t">Question 2 · Feasibility</div>
+<h2>Can we build and run it safely?</h2>
+<div class="two">
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><div class="stat">200 m²</div><p>flat area for a 20 × 10 m court</p></div>
+<div class="card"><div class="stat">4</div><p>players per match (doubles)</p></div></div>
+<div data-tabs style="--c:var(--t)"><span class="lbl t">Four things to check · tap one</span>
+<div class="tabs" style="margin-top:8px;flex-direction:row;flex-wrap:wrap">
+<button class="tab" aria-pressed="true" data-for="f1">Site</button><button class="tab" aria-pressed="false" data-for="f2">Safety</button>
+<button class="tab" aria-pressed="false" data-for="f3">Maintenance</button><button class="tab" aria-pressed="false" data-for="f4">Resources</button></div>
+<div class="card" style="margin-top:10px"><div class="panel on" id="f1">We need flat, free ground with space around the court.</div>
+<div class="panel" id="f2">Non-slip floor, strong walls, good lighting and supervised use.</div>
+<div class="panel" id="f3">Regular cleaning. Check the net, the walls and the surface.</div>
+<div class="panel" id="f4">People to supervise, a schedule, rackets and balls, and school approval.</div></div></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="kick g">Question 3 · Viability</div>
+<h2>Can we pay for it?</h2>
+<div class="two">
+<div class="card"><span class="lbl t">＋ Money in</span><ul class="l"><li>Sports classes</li><li>School tournaments</li><li>Court rental, if the school allows it</li><li>Sponsors</li></ul></div>
+<div class="card"><span class="lbl g">－ Money out</span><ul class="l"><li>First investment (CAPEX)</li><li>Maintenance and electricity</li><li>Coach or supervisor</li><li>Insurance and repairs</li></ul>
+<details><summary>What is CAPEX?</summary>Money we spend once at the start, like building the court and buying equipment.</details></div>
+</div>
+<div class="card" style="border-color:var(--g)"><b class="g">The test:</b> can income pay the running costs and, with time, pay back the first investment? We need real quotes. We will not invent numbers.</div>
+</section>
+
+<section class="slide">
+<div class="kick p">Try the decision rule</div>
+<h2>What if the evidence says…?</h2>
+<p class="sub">This is an example of my rule, not real results. Switch the answers on or off.</p>
+<div class="two">
+<div style="display:flex;flex-direction:column;gap:10px">
+<label class="sw"><input type="checkbox" class="chk"><span><b class="p">Desirability:</b> students show real interest</span></label>
+<label class="sw"><input type="checkbox" class="chk"><span><b class="t">Feasibility:</b> the site fits and is safe</span></label>
+<label class="sw"><input type="checkbox" class="chk"><span><b class="g">Viability:</b> income covers running costs</span></label></div>
+<div class="res" id="res"></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="kick">My proposal</div>
+<h1>I would choose a padel court.</h1>
+<p class="sub">It is a new sport, it needs little space and it can bring benefits to Ecomundo. But only if the evidence agrees.</p>
+<div class="grid">
+<div class="card"><span class="lbl p">Step 1</span><h3>Research</h3><p>Survey, interviews and a trial day.</p></div>
+<div class="card"><span class="lbl t">Step 2</span><h3>Site and quotes</h3><p>Measure the space and ask suppliers for prices.</p></div>
+<div class="card"><span class="lbl g">Step 3</span><h3>Financial model</h3><p>Costs, income and break-even point.</p></div></div>
+<p class="sub"><b>The goal is not to prove my idea is good. The goal is to make a better decision.</b> Thank you. Any questions?</p>
+</section>
+
+</div>
+<nav><button class="nb" id="prev">← Back</button><div id="dots"></div><span id="count"></span><button class="nb" id="next">Next →</button></nav>
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,dots=document.getElementById('dots'),
+count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
+slides.forEach(function(_,n){var b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Go to slide '+(n+1));b.onclick=function(){go(n)};dots.appendChild(b)});
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));
+slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+[].forEach.call(dots.children,function(d,k){d.classList.toggle('cur',k===i)});
+count.textContent=(i+1)+' / '+slides.length;prev.disabled=i===0;next.disabled=i===slides.length-1}
+prev.onclick=function(){go(i-1)};next.onclick=function(){go(i+1)};
+document.getElementById('start').onclick=function(){go(1)};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+document.querySelectorAll('[data-acc] .q').forEach(function(q){q.onclick=function(){var open=q.getAttribute('aria-pressed')==='true';q.setAttribute('aria-pressed',open?'false':'true')}});
+document.querySelectorAll('[data-tabs]').forEach(function(g){var tabs=g.querySelectorAll('.tab'),panels=g.querySelectorAll('.panel');
+tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});
+panels.forEach(function(p){p.classList.toggle('on',p.id===t.getAttribute('data-for'))})}})});
+var chk=[].slice.call(document.querySelectorAll('.chk')),res=document.getElementById('res');
+var out=[['REJECT','Benefits do not justify the costs and risks.','var(--g)'],['POSTPONE','Critical evidence is still missing. Collect it first.','var(--g)'],['MODIFY','One part is weak. Redesign the idea and test again.','var(--t)'],['APPROVE','The evidence supports the investment.','var(--p)']];
+function upd(){var n=chk.filter(function(c){return c.checked}).length,o=out[n];res.style.setProperty('--c',o[2]);
+res.innerHTML='<span class="lbl">'+n+' of 3 answers are yes</span><b>'+o[0]+'</b><p style="color:var(--muted);margin:6px 0 0">'+o[1]+'</p>'}
+chk.forEach(function(c){c.onchange=upd});upd();go(0);
+})();
+</script>
+</body>
+</html>
